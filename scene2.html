@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene 2 — The agent working</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1026; }
+  body {
+    font-family: 'DejaVu Sans', sans-serif;
+    background: radial-gradient(1200px 900px at 80% -10%, #2a1a6e 0%, transparent 60%),
+                linear-gradient(180deg, #141b4d 0%, #0b1026 55%, #1b0f3a 100%);
+    color: #fff; position: relative;
+  }
+  .wrap { position: absolute; inset: 0; padding: 130px 84px; display: flex; flex-direction: column; }
+  .kicker { color: #7ee0a3; font-weight: 700; font-size: 40px; letter-spacing: 6px; }
+  h1 { font-size: 96px; line-height: 1.12; font-weight: 800; margin-top: 40px; }
+  h1 em { color: #7ee0a3; font-style: normal; }
+  .term {
+    margin-top: 80px; background: #0d0f24; border: 3px solid #2c3166;
+    border-radius: 32px; padding: 44px 44px 52px; min-height: 640px;
+  }
+  .term .bar { display: flex; gap: 16px; margin-bottom: 34px; }
+  .term .bar i { width: 26px; height: 26px; border-radius: 50%; }
+  .term .bar i:nth-child(1) { background: #ff5f57; }
+  .term .bar i:nth-child(2) { background: #febc2e; }
+  .term .bar i:nth-child(3) { background: #28c840; }
+  .term .bar span { color: #8d93b8; font-size: 30px; margin-left: 8px; font-family: 'DejaVu Sans Mono', monospace; }
+  .line { font-family: 'DejaVu Sans Mono', monospace; font-size: 37px; line-height: 1.5; color: #d7e2ff; opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; white-space: pre-wrap; }
+  .line.show { opacity: 1; transform: none; }
+  .line .ok { color: #7ee0a3; }
+  .line .dim { color: #8d93b8; }
+  .line .cmd { color: #ffd34d; }
+  .progress { margin-top: 40px; height: 22px; background: #23264a; border-radius: 11px; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #ff5da2, #ffd34d); transition: width .3s; border-radius: 11px; }
+  .foot { margin-top: auto; font-size: 44px; color: #9fb2ff; font-weight: 700; }
+  .cursor { display: inline-block; width: 20px; height: 40px; background: #ffd34d; vertical-align: -6px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">🤖 AGENT AT WORK</div>
+  <h1>Then it got to <em>work.</em></h1>
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><span>agent — building your game</span></div>
+    <div class="line" id="l1"><span class="dim">$</span> <span class="cmd">agent build "one prompt, one game"</span></div>
+    <div class="line" id="l2"><span class="ok">✓</span> game canvas up — 540 × 960</div>
+    <div class="line" id="l3"><span class="ok">✓</span> stars falling, rocks dodged</div>
+    <div class="line" id="l4"><span class="ok">✓</span> score + lives wired</div>
+    <div class="line" id="l5"><span class="ok">✓</span> playtested — 0 errors</div>
+    <div class="line" id="l6"><span class="dim">→</span> rendering video… <span class="cursor"></span></div>
+    <div class="progress"><i id="fill"></i></div>
+  </div>
+  <div class="foot">No code typed by hand. Just one prompt.</div>
+</div>
+<script>
+  const steps = [200, 550, 900, 1250, 1600, 1900];
+  steps.forEach((t, i) => setTimeout(() => {
+    document.getElementById('l' + (i + 1)).classList.add('show');
+    document.getElementById('fill').style.width = Math.round(((i + 1) / 6) * 100) + '%';
+  }, t));
+</script>
+</body>
+</html>

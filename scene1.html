@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene 1 — The prompt</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1026; }
+  body {
+    font-family: 'DejaVu Sans', sans-serif;
+    background: radial-gradient(1200px 900px at 80% -10%, #2a1a6e 0%, transparent 60%),
+                radial-gradient(900px 700px at -10% 40%, #123a5c 0%, transparent 55%),
+                linear-gradient(180deg, #141b4d 0%, #0b1026 55%, #1b0f3a 100%);
+    color: #fff; position: relative;
+  }
+  .stars { position: absolute; inset: 0; }
+  .stars i { position: absolute; background: #cfe0ff; border-radius: 50%; opacity: .8; }
+  .wrap { position: absolute; inset: 0; padding: 130px 84px; display: flex; flex-direction: column; }
+  .kicker { color: #ff5da2; font-weight: 700; font-size: 40px; letter-spacing: 6px; }
+  h1 { font-size: 118px; line-height: 1.08; font-weight: 800; margin-top: 44px; }
+  h1 em { color: #ffd34d; font-style: normal; }
+  .bubble {
+    margin-top: 90px; background: #171a38; border: 3px solid #2c3166;
+    border-radius: 36px; padding: 52px 48px;
+  }
+  .bubble .who { color: #9fb2ff; font-weight: 700; font-size: 34px; margin-bottom: 22px; }
+  .bubble p { font-family: 'DejaVu Sans Mono', monospace; font-size: 46px; line-height: 1.45; color: #eaf0ff; }
+  .bubble p b { color: #ffd34d; }
+  .foot { margin-top: auto; font-size: 44px; color: #9fb2ff; font-weight: 700; }
+  .foot span { color: #ff5da2; }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="wrap">
+  <div class="kicker">MAKE.FUN &nbsp;•&nbsp; ONE PROMPT</div>
+  <h1>I gave my AI agent <em>ONE prompt.</em></h1>
+  <div class="bubble">
+    <div class="who">you &nbsp;›&nbsp; my agent</div>
+    <p>“Build me a tiny browser game — <b>catch the falling stars</b>, dodge the rocks.”</p>
+  </div>
+  <div class="foot">Watch what it built <span>👇</span></div>
+</div>
+<script>
+  const box = document.getElementById('stars');
+  let seed = 42;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('i');
+    const r = 1 + rnd() * 3;
+    s.style.width = s.style.height = r + 'px';
+    s.style.left = (rnd() * 1080) + 'px';
+    s.style.top = (rnd() * 1920) + 'px';
+    s.style.opacity = (0.25 + rnd() * 0.6).toFixed(2);
+    box.appendChild(s);
+  }
+</script>
+</body>
+</html>
